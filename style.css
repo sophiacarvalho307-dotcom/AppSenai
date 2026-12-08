@@ -1,0 +1,1400 @@
+/* ==========================================
+   1. VARIÁVEIS DE CORES E RESET GERAL
+=========================================== */
+:root {
+  --bg-color: #100000;
+  --text-color: rgba(255, 255, 255, 0.9);
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --accent: #B35353;
+  --nav-bg: rgba(35, 35, 35, 0.85);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #050505;
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 390px;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 100px;
+  overflow-x: hidden;
+}
+
+/* Controle de exibição das telas */
+.tela { display: none; }
+.tela.ativa { display: block; }
+
+/* ==========================================
+   2. TOPO FIXO E PESQUISA (TELA INICIAL)
+=========================================== */
+.top-area {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 390px;
+  z-index: 25;
+  background: linear-gradient(
+    180deg,
+    #2b0d0d 0%,
+    rgba(38, 11, 11, 0.94) 55%,
+    rgba(16, 0, 0, 0.65) 82%,
+    rgba(16, 0, 0, 0) 100%
+  );
+  padding-bottom: 22px;
+  pointer-events: none;
+}
+
+header, .search-wrapper { pointer-events: auto; }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 16px 10px 16px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.timeline-tabs {
+  display: flex;
+  gap: 16px;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding-bottom: 4px;
+  transition: 0.2s;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tab-btn.active {
+  color: var(--text-color);
+  font-weight: 700;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Barra de pesquisa recolhível */
+.search-wrapper {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0 16px;
+  transition: all 0.25s ease;
+}
+
+.search-wrapper.open {
+  max-height: 60px;
+  opacity: 1;
+  padding: 6px 16px 4px 16px;
+}
+
+.search-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(45, 32, 32, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 999px;
+  padding: 9px 16px;
+}
+
+.search-pill input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: 13px;
+  outline: none;
+}
+
+.search-pill input::placeholder { color: var(--text-muted); }
+
+.search-pill svg {
+  color: var(--text-muted);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   3. CARROSSEL DE DESTAQUES E FEED
+=========================================== */
+.destaques-section { padding: 4px 0 20px 0; }
+.destaques-section.hidden { display: none; }
+
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 14px 16px;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.carousel {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 0 16px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  scrollbar-width: none;
+}
+
+.carousel:active { cursor: grabbing; scroll-behavior: auto; }
+.carousel::-webkit-scrollbar { display: none; }
+
+.highlight-card {
+  width: 270px;
+  height: 160px;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.highlight-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.78) 100%);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.highlight-tag {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.highlight-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 8px 16px;
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #d9d9d9;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.author-info h4 { font-size: 14px; font-weight: 700; }
+.author-info span { font-size: 11px; color: var(--text-muted); }
+.post-caption { font-size: 13px; line-height: 1.4; }
+
+.post-image {
+  width: 100%;
+  border-radius: 12px;
+  max-height: 360px;
+  object-fit: cover;
+  background-color: #1f1f1f;
+}
+
+.post-actions {
+  display: flex;
+  gap: 16px;
+  padding-top: 4px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.action-btn.liked { color: var(--accent); }
+
+/* ==========================================
+   4. BARRA INFERIOR, MENU LATERAL E MODAIS
+=========================================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 20;
+}
+
+.nav-item {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-item.active {
+  border-color: var(--accent);
+  background-color: rgba(179, 83, 83, 0.25);
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  z-index: 30;
+}
+
+.drawer-backdrop.open { display: block; }
+
+.drawer {
+  width: 260px;
+  height: 100%;
+  background-color: #180606;
+  border-right: 1px solid rgba(179, 83, 83, 0.3);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.drawer h3 {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+  font-size: 18px;
+}
+
+.drawer-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawer-menu li {
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.modal-qr {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+  padding: 20px;
+}
+
+.modal-qr.open { display: flex; }
+
+.qr-box {
+  background: #1c0808;
+  border: 1px solid var(--accent);
+  padding: 24px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 300px;
+  width: 100%;
+}
+
+.qr-placeholder {
+  width: 180px;
+  height: 180px;
+  background: white;
+  margin: 16px auto;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #100000;
+}
+
+.close-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* ==========================================
+   5. TELA DE PERFIL
+=========================================== */
+.profile-banner {
+  height: 125px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.profile-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(16,0,0,0.9) 100%);
+  padding: 16px;
+}
+
+.profile-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-title { font-size: 16px; letter-spacing: 0.3px; }
+
+.profile-header-info {
+  padding: 0 16px 18px 16px;
+  margin-top: -42px;
+  position: relative;
+  z-index: 2;
+}
+
+.profile-avatar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+.profile-avatar-lg {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--bg-color);
+  background-color: #333;
+}
+
+.profile-name { font-size: 19px; font-weight: 700; }
+.profile-course { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+.profile-stats {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Card Planner / Mensagens */
+.profile-widget-card {
+  margin: 0 16px 20px 16px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.widget-tabs { display: flex; gap: 14px; }
+
+.widget-tab {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding-bottom: 3px;
+  cursor: pointer;
+}
+
+.widget-tab.active {
+  color: var(--text-color);
+  border-bottom: 2px solid var(--text-color);
+}
+
+.planner-list, .messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.planner-item {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.planner-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.planner-item strong { font-size: 12px; display: block; }
+.planner-item p { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.planner-item small { font-size: 10px; color: var(--text-muted); display: block; margin-top: 4px; }
+
+.badge-sala {
+  background-color: #a82828;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.message-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.msg-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.msg-content strong { font-size: 12px; display: block; }
+.msg-content p { font-size: 11px; color: var(--text-color); }
+.msg-content small { font-size: 9px; color: var(--text-muted); }
+
+/* Cards de Serviços */
+.profile-section { padding: 0 16px 20px 16px; }
+.profile-section-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+
+.services-carousel {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.services-carousel::-webkit-scrollbar { display: none; }
+
+.service-card {
+  min-width: 90px;
+  height: 102px;
+  border-radius: 14px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.service-card svg { width: 24px; height: 24px; }
+.service-card-text strong { display: block; font-size: 11px; line-height: 1.2; }
+.service-card-text span { display: block; font-size: 9px; opacity: 0.75; margin-top: 2px; }
+
+.profile-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px 18px 16px;
+}
+
+.add-post-btn {
+  width: 38px;
+  height: 38px;
+  background: none;
+  border: none;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ==========================================
+   6. TELA DA BIBLIOTECA
+=========================================== */
+.bib-hero {
+  height: 235px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.bib-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 0, 0, 0.45) 0%,
+    rgba(16, 0, 0, 0.35) 55%,
+    var(--bg-color) 100%
+  );
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bib-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bib-hero-message {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 12px;
+}
+
+.bib-hero-message h1 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  max-width: 220px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+.bib-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px 16px 16px;
+}
+
+.btn-presenca {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bib-books-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 16px 24px 16px;
+}
+
+.book-card {
+  display: flex;
+  gap: 12px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 10px;
+}
+
+.book-cover {
+  width: 82px;
+  height: 122px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.book-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.book-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+
+.book-desc {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.book-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.book-rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.btn-agendar {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-agendar.agendado { background-color: #2e7d32; }
+
+/* ==========================================
+   7. TELAS UNIFICADAS DE SERVIÇOS (Biblioteca & Cantina)
+=========================================== */
+.service-hero {
+  height: 215px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.service-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16,0,0,0.4) 0%, rgba(16,0,0,0.3) 50%, var(--bg-color) 100%);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.service-top-bar { display: flex; justify-content: space-between; align-items: center; }
+
+.service-hero-message { display: flex; justify-content: flex-end; padding-bottom: 8px; }
+.service-hero-message h1 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  max-width: 210px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+}
+
+.service-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px 14px 16px;
+}
+
+.service-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px 24px 16px;
+}
+
+.item-card-horizontal {
+  display: flex;
+  gap: 12px;
+  background-color: rgba(255, 255, 255, 0.045);
+  border-radius: 16px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.book-cover { width: 78px; height: 116px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.food-thumb { width: 92px; height: 86px; border-radius: 12px; object-fit: cover; flex-shrink: 0; align-self: center; }
+
+.item-card-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.item-card-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+.item-card-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.item-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.item-rating { display: flex; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; }
+
+/* Filtros e Selos da Cantina */
+.selo-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.selo-filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.07);
+  border: none;
+  color: var(--text-color);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.selo-filter-btn.active { background: var(--accent); font-weight: 600; }
+
+.mini-selos-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.mini-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 8.5px;
+  font-weight: 600;
+  color: white;
+}
+
+/* ==========================================
+   8. TELA DE DETALHES & AVALIAÇÕES
+=========================================== */
+.detail-hero { height: 220px; background-size: cover; background-position: center; position: relative; }
+.detail-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16,0,0,0.2) 0%, rgba(16,0,0,0.4) 60%, var(--bg-color) 100%);
+  padding: 16px;
+}
+.detail-top-actions { display: flex; justify-content: space-between; }
+.circle-glass-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(20, 10, 10, 0.65);
+  backdrop-filter: blur(6px);
+  border: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.detail-body { padding: 0 16px 90px 16px; margin-top: -14px; position: relative; z-index: 2; }
+.detail-title { font-size: 20px; font-weight: 700; }
+.detail-subtitle { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+.detail-price { font-size: 16px; font-weight: 700; color: var(--accent); margin-top: 8px; }
+
+.detail-section-heading { font-size: 13px; font-weight: 700; margin-top: 16px; margin-bottom: 2px; }
+.detail-helper-text { font-size: 10.5px; color: var(--text-muted); margin-bottom: 10px; }
+
+.detail-selos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(75px, 1fr)); gap: 8px; margin-bottom: 14px; text-align: center; }
+.detail-selo-col p { font-size: 9px; color: var(--text-muted); margin-top: 5px; line-height: 1.25; }
+
+.detail-info-box {
+  background: rgba(255, 255, 255, 0.045);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.detail-box-header { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-bottom: 6px; }
+.detail-info-box p { font-size: 11px; color: var(--text-muted); line-height: 1.35; }
+
+.nutri-table { display: flex; justify-content: space-between; text-align: center; margin-top: 8px; }
+.nutri-table span { display: block; font-size: 9.5px; color: var(--text-muted); margin-bottom: 3px; }
+.nutri-table strong { font-size: 11px; }
+
+.reviews-header { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; margin-bottom: 10px; }
+.reviews-list { display: flex; flex-direction: column; gap: 10px; }
+.review-card { background: rgba(255, 255, 255, 0.045); border-radius: 14px; padding: 12px; }
+.review-card-top { display: flex; justify-content: space-between; align-items: center; }
+.review-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-bottom-bar {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 358px;
+  background: #240b0b;
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 30;
+}
+.detail-bottom-price { font-size: 16px; font-weight: 700; }
+.detail-bottom-btn {
+  background: #e07a6c;
+  color: white;
+  border: none;
+  padding: 10px 34px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.detail-bottom-btn.agendado { background: #2e7d32; }
+
+/* ==========================================
+   9. TELA DE ATIVIDADES (CLASSROOM)
+=========================================== */
+.atv-hero {
+  height: 195px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.atv-hero-overlay {
+  position: absolute;
+  inset: 0;
+  /* Degradê azul-marinho no topo mesclando para o fundo #100000 */
+  background: linear-gradient(
+    180deg,
+    rgba(28, 46, 82, 0.85) 0%,
+    rgba(20, 32, 58, 0.78) 55%,
+    var(--bg-color) 100%
+  );
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.atv-hero-subject h1 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  max-width: 210px;
+}
+
+/* Barra de abas com borda rosada e tracinho vermelho à esquerda */
+.atv-tabs-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 18px 10px;
+}
+
+.atv-tabs-indicator {
+  width: 2px;
+  height: 24px;
+  background-color: var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.atv-tabs-box {
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border: 1px solid rgba(179, 83, 83, 0.55);
+  border-radius: 12px;
+  padding: 11px 8px;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.atv-tab {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding-bottom: 2px;
+}
+
+.atv-tab.active {
+  border-bottom: 2px solid var(--text-color);
+}
+
+/* Cards de atividades */
+.atv-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px 28px 16px;
+}
+
+.atv-card {
+  background-color: rgba(255, 255, 255, 0.045);
+  border-radius: 14px;
+  padding: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.atv-card-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.atv-card-icon {
+  color: var(--text-color);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.atv-card-content h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.atv-card-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-top: 2px;
+}
+
+.atv-card-sub {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.atv-card-expand {
+  margin-top: 12px;
+  padding-left: 32px;
+}
+
+.btn-ver-atividade {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 72%;
+  text-align: left;
+}
+
+/* Tela de detalhe estilo Classroom */
+.classroom-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+}
+
+.classroom-work-box {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(179, 83, 83, 0.35);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.classroom-file-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.classroom-upload-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.classroom-submit-btn {
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  border: none;
+  background-color: var(--accent);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.classroom-submit-btn.entregue {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-color);
+}
+
+/* ==========================================
+   10. TELA DE AGENDA / CALENDÁRIO
+=========================================== */
+.agenda-hero {
+  height: 205px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.agenda-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 12, 12, 0.55) 0%,
+    rgba(24, 10, 10, 0.45) 55%,
+    var(--bg-color) 100%
+  );
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.agenda-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.agenda-hero-current {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 6px;
+}
+
+.agenda-hero-current h1 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: right;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.agenda-chips-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 16px 14px 16px;
+  scrollbar-width: none;
+}
+
+.agenda-chips-row::-webkit-scrollbar {
+  display: none;
+}
+
+.agenda-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-color);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.agenda-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.agenda-calendar-box {
+  margin: 0 16px 18px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  padding: 12px 10px;
+}
+
+.agenda-month-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.agenda-month-header h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.agenda-month-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.agenda-today-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+  color: var(--text-color);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.agenda-nav-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.agenda-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.agenda-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.agenda-day-cell {
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid transparent;
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.agenda-day-cell.outside {
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.25);
+  cursor: default;
+}
+
+.agenda-day-cell.is-today {
+  border-color: #4db6ac;
+}
+
+.agenda-day-cell.is-selected {
+  background: #c87474;
+  border-color: #c87474;
+  color: #160505;
+  font-weight: 700;
+}
+
+.agenda-event-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.agenda-event-dot.visible {
+  background: #e56b6f;
+}
+
+.agenda-day-cell.is-selected .agenda-event-dot.visible {
+  background: #160505;
+}
+
+.agenda-legend-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding: 0 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.agenda-legend-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agenda-legend-left span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot-red {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e56b6f;
+  display: inline-block;
+}
+
+.legend-ring-today {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  border: 1px solid #4db6ac;
+  display: inline-block;
+}
+
+.agenda-selected-label {
+  color: #e56b6f;
+  font-weight: 600;
+}
+
+.agenda-timeline-section {
+  padding: 0 16px 32px 16px;
+}
+
+.agenda-timeline-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.agenda-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.agenda-timeline-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agenda-time-col {
+  width: 38px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.agenda-event-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.055);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.agenda-event-card.highlighted {
+  background: #b96868;
+  color: #160505;
+}
+
+.agenda-event-card strong {
+  font-size: 13px;
+  font-weight: 700;
+  display: block;
+}
+
+.agenda-event-card p {
+  font-size: 10.5px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.agenda-event-card.highlighted p {
+  color: rgba(22, 5, 5, 0.85);
+}
